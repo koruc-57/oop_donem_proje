@@ -1,0 +1,3 @@
+# kullaniciAdi;sifre;ad;soyad
+komisyon1;1234;Ahmet;Yildiz
+komisyon2;5678;Selin;Arslan

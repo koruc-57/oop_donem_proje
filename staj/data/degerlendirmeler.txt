@@ -1,0 +1,2 @@
+# basvuruNo;pProje;pDuzen;pSunum;pIcerik;pMulakat;pIsYeri;pX100
+1001;80;90;70;85;75;85;7975

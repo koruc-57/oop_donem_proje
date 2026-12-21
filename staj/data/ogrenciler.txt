@@ -1,0 +1,5 @@
+# ogrNo;ad;soyad;bolum;tamamlananYariyil;oncekiKabulEdilenGun;dersleriTamamladi
+123456;Ali;Yilmaz;Bilgisayar Muhendisligi;4;15;0
+123457;Ayse;Demir;Bilgisayar Muhendisligi;6;0;0
+123458;Mehmet;Kaya;Bilgisayar Muhendisligi;2;0;0
+123459;Zeynep;Celik;Bilgisayar Muhendisligi;4;0;0
