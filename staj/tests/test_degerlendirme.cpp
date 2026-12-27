@@ -17,7 +17,7 @@ static void kontrol(bool kosul, const std::string& ad) {
 }
 
 int main() {
-    // D3 dogrulama ornekleri
+    
     // 1) G_d = 20, P = 75 -> P_x100 = 7500 -> 15
     int px1 = StajDegerlendirme::pX100Hesapla(75, 75, 75, 75, 75, 75);
     kontrol(px1 == 7500 && StajDegerlendirme::kabulEdilenGunHesapla(px1, 20) == 15,
