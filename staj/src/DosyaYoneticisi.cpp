@@ -75,9 +75,24 @@ std::string DosyaYoneticisi::trim(const std::string& s) {
 }
 
 std::string DosyaYoneticisi::kucukHarfAscii(const std::string& s) {
-    std::string sonuc = s;
-    for (char& c : sonuc) {
-        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    std::string sonuc;
+    sonuc.reserve(s.size());
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (i + 1 < s.size()) {
+            unsigned char n = static_cast<unsigned char>(s[i + 1]);
+            if (c == 0xC3) {
+                if (n == 0x87 || n == 0xA7) { sonuc.push_back('c'); ++i; continue; } // Ç / ç
+                if (n == 0x96 || n == 0xB6) { sonuc.push_back('o'); ++i; continue; } // Ö / ö
+                if (n == 0x9C || n == 0xBC) { sonuc.push_back('u'); ++i; continue; } // Ü / ü
+            } else if (c == 0xC4) {
+                if (n == 0x9E || n == 0x9F) { sonuc.push_back('g'); ++i; continue; } // Ğ / ğ
+                if (n == 0xB0 || n == 0xB1) { sonuc.push_back('i'); ++i; continue; } // İ / ı
+            } else if (c == 0xC5) {
+                if (n == 0x9E || n == 0x9F) { sonuc.push_back('s'); ++i; continue; } // Ş / ş
+            }
+        }
+        sonuc.push_back(static_cast<char>(std::tolower(c)));
     }
     return sonuc;
 }
@@ -556,6 +571,31 @@ bool DosyaYoneticisi::sonlandirmaOku(int basvuruNo, StajSonlandirma& cikti, std:
     cikti.setAlanlarTam(eksikler.empty());
 
     return true;
+}
+
+bool DosyaYoneticisi::sonlandirmaSablonuOlustur(const StajBasvurusu& basvuru, std::string& hata) const {
+    std::string dosyaAdi = "sonlandirma_" + std::to_string(basvuru.getBasvuruNo()) + ".txt";
+    std::string yol = dosyaYolu(dosyaAdi);
+
+    std::error_code ec;
+    if (std::filesystem::exists(yol, ec) && !ec) {
+        return true;
+    }
+
+    std::ostringstream oss;
+    oss << "basvuruNo=" << basvuru.getBasvuruNo() << '\n'
+        << "ogrenciNo=" << basvuru.getOgrNo() << '\n'
+        << "stajDefteriTeslim=0\n"
+        << "muhendisBelgesiTeslim=0\n"
+        << "imzalarTam=0\n"
+        << "sigortaUygun=0\n"
+        << "fiiliStajGunu=" << basvuru.getHesaplananGun() << '\n'
+        << "projeAdi=\n"
+        << "projeAciklamasi=\n"
+        << "raporAciklamasi=\n"
+        << "isYeriPuani=\n";
+
+    return atomikYaz(yol, oss.str(), hata);
 }
 
 bool DosyaYoneticisi::degerlendirmeleriOku(std::vector<StajDegerlendirme>& liste, std::string& hata) const {

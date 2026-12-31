@@ -116,12 +116,22 @@ bool StajBasvurusu::muhendisUnvaniUygunMu(const std::string& unvan) {
     }
     norm = DosyaYoneticisi::trim(norm);
 
+    // D5 Kural 11: Bilgisayar, Yazilim, Elektronik, Elektrik-Elektronik, Elektronik-Haberlesme
+    // Yalnizca "Elektrik Muhendisligi" YETERSIZDIR.
+    if (norm == "bilgisayar" ||
+        norm == "yazilim" ||
+        norm == "elektronik" ||
+        norm == "elektrik elektronik" ||
+        norm == "elektrik ve elektronik" ||
+        norm == "elektronik haberlesme" ||
+        norm == "elektronik ve haberlesme") {
+        return true;
+    }
+
     if (norm.find("muhendis") == std::string::npos) {
         return false;
     }
 
-    // D5 Kural 11: Bilgisayar, Yazilim, Elektronik, Elektrik-Elektronik, Elektronik-Haberlesme
-    // Yalnizca "Elektrik Muhendisligi" YETERSIZDIR.
     if (norm.find("bilgisayar") != std::string::npos) return true;
     if (norm.find("yazilim") != std::string::npos) return true;
     if (norm.find("elektrik elektronik") != std::string::npos) return true;

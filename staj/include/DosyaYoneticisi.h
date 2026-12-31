@@ -62,6 +62,7 @@ public:
 
     // sonlandirma_XXXX.txt (anahtar=deger)
     bool sonlandirmaOku(int basvuruNo, StajSonlandirma& cikti, std::string& hata) const;
+    bool sonlandirmaSablonuOlustur(const StajBasvurusu& basvuru, std::string& hata) const;
 
     // degerlendirmeler.txt
     bool degerlendirmeleriOku(std::vector<StajDegerlendirme>& liste, std::string& hata) const;

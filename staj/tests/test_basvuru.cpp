@@ -140,6 +140,16 @@ int main() {
         kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektronik Muhendisi"), "Elektronik Muhendisi uygun");
         kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektrik-Elektronik Muhendisi"), "Elektrik-Elektronik uygun");
         kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektronik-Haberlesme Muhendisi"), "Elektronik-Haberlesme uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Bilgisayar Mühendisi"), "Turkce UTF-8 Bilgisayar Mühendisi uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Yazılım Mühendisi"), "Turkce UTF-8 Yazılım Mühendisi uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("BİLGİSAYAR MÜHENDİSİ"), "Turkce buyuk harf BİLGİSAYAR MÜHENDİSİ uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektronik-Haberleşme Mühendisi"), "Turkce UTF-8 Elektronik-Haberleşme Mühendisi uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektrik-Elektronik Mühendisliği"), "Turkce UTF-8 Elektrik-Elektronik Mühendisliği uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Bilgisayar"), "Kisa ad Bilgisayar uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Yazılım"), "Kisa ad Yazılım uygun");
+        kontrol(StajBasvurusu::muhendisUnvaniUygunMu("Elektronik-Haberlesme"), "Kisa ad Elektronik-Haberlesme uygun");
+        kontrol(!StajBasvurusu::muhendisUnvaniUygunMu("Bilgisayar Teknikeri"), "Bilgisayar Teknikeri uygun degil");
+        kontrol(!StajBasvurusu::muhendisUnvaniUygunMu("Elektrik"), "Yalnizca Elektrik uygun degil");
         kontrol(!StajBasvurusu::muhendisUnvaniUygunMu("Elektrik Muhendisligi"), "Elektrik Muhendisligi uygun degil");
         kontrol(!StajBasvurusu::muhendisUnvaniUygunMu("Makine Muhendisi"), "Makine Muhendisi uygun degil");
     }

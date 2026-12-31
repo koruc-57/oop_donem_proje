@@ -184,7 +184,13 @@ void KomisyonUyesi::basvuruyuOnayla(std::istream& in, std::ostream& out) {
             out << hata << '\n';
             return;
         }
-        out << "Basvuru onaylandi (BASVURU_ONAYLANDI).\n";
+        if (!dosya_.sonlandirmaSablonuOlustur(*hedef, hata)) {
+            out << "UYARI: Basvuru onaylandi ancak sonlandirma dosyasi olusturulamadi: " << hata << '\n';
+            return;
+        }
+        out << "Basvuru onaylandi (BASVURU_ONAYLANDI).\n"
+            << "Sonlandirma dosyasi olusturuldu: "
+            << dosya_.getVeriDizini() << "/sonlandirma_" << hedef->getBasvuruNo() << ".txt\n";
     } else if (karar == 2) {
         out << "Iade Gerekcesi:\n";
         std::string gerekce;

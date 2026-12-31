@@ -110,6 +110,19 @@ int main() {
     kontrol(sonl.getProjeAdi() == "Deneme=1", "Deger icindeki '=' korundu");
     kontrol(sonl.getMuhendisBelgesiTeslim() == 0, "muhendisBelgesiTeslim=0 okundu");
 
+    // 4b. sonlandirmaSablonuOlustur (yeni olusturma ve mevcut dosyayi ezmeme)
+    kontrol(dy.sonlandirmaSablonuOlustur(b2, hata), "sonlandirmaSablonuOlustur yeni dosya olusturdu");
+    StajSonlandirma sablon;
+    kontrol(dy.sonlandirmaOku(b2.getBasvuruNo(), sablon, hata), "Olusturulan sonlandirma sablonu okundu");
+    kontrol(sablon.getBasvuruNo() == b2.getBasvuruNo() &&
+            sablon.getOgrenciNo() == b2.getOgrNo() &&
+            sablon.getFiiliStajGunu() == b2.getHesaplananGun() &&
+            !sablon.isAlanlarTam(),
+            "Sablon basvuruNo/ogrenciNo/fiiliStajGunu dolu ve diger alanlar eksik");
+    kontrol(dy.sonlandirmaSablonuOlustur(b, hata), "Mevcut sonlandirma dosyasinda hata dondurmedi");
+    kontrol(dy.sonlandirmaOku(1001, sonl, hata) && sonl.getProjeAdi() == "Deneme=1",
+            "Mevcut sonlandirma dosyasi ezilmedi");
+
     // 5. Degerlendirme ve sonuc guncelleme (cift kayit yok)
     StajDegerlendirme d1(1001, 80, 90, 70, 85, 75, 85);
     kontrol(dy.degerlendirmeKaydet(d1, hata), "degerlendirmeKaydet (yeni) basarili");

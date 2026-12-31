@@ -1,2 +1,2 @@
-# ogrNo;ad;soyad;basvuruNo;kurum;basvurulanGun;hesaplananGun;fiiliGun;kabulEdilenGun
 123456;Ali;Yilmaz;1001;ABC Yazilim A.S.;20;20;20;15
+123456;Ali;Yilmaz;1005;as;21;21;21;17
